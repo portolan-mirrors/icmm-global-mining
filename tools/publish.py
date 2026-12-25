@@ -70,6 +70,7 @@ CONTENT_TYPES = {
     ".laz": "application/vnd.laszip",
     ".xml": "application/xml",
     ".yaml": "application/yaml",
+    ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 }
 DEFAULT_TYPE = "application/octet-stream"
 

@@ -1,0 +1,141 @@
+{
+ "version": 8,
+ "name": "Mining facilities: primary commodity",
+ "metadata": {
+  "portolan:collection": "mining-facilities",
+  "description": "Facilities coloured by primary commodity: the ten most common, and one colour for every other commodity.",
+  "legend": [
+   {
+    "label": "coal",
+    "color": "#252525"
+   },
+   {
+    "label": "gold",
+    "color": "#e6ab02"
+   },
+   {
+    "label": "copper",
+    "color": "#d95f02"
+   },
+   {
+    "label": "iron",
+    "color": "#a50f15"
+   },
+   {
+    "label": "nickel",
+    "color": "#1b9e77"
+   },
+   {
+    "label": "zinc",
+    "color": "#3182bd"
+   },
+   {
+    "label": "aluminium, alumina, bauxite",
+    "color": "#e7298a"
+   },
+   {
+    "label": "tin",
+    "color": "#7570b3"
+   },
+   {
+    "label": "silver",
+    "color": "#969696"
+   },
+   {
+    "label": "lead",
+    "color": "#66a61e"
+   },
+   {
+    "label": "other commodities",
+    "color": "#a6761d"
+   }
+  ]
+ },
+ "sources": {
+  "mining-facilities": {
+   "type": "vector",
+   "url": "pmtiles://../mining-facilities.pmtiles",
+   "attribution": "© ICMM 2026, CC BY 4.0"
+  }
+ },
+ "layers": [
+  {
+   "id": "primary-commodity",
+   "type": "circle",
+   "source": "mining-facilities",
+   "source-layer": "mining-facilities",
+   "paint": {
+    "circle-color": [
+     "case",
+     [
+      "has",
+      "Primary Commodity"
+     ],
+     [
+      "match",
+      [
+       "get",
+       "Primary Commodity"
+      ],
+      "coal",
+      "#252525",
+      "gold",
+      "#e6ab02",
+      "copper",
+      "#d95f02",
+      "iron",
+      "#a50f15",
+      "nickel",
+      "#1b9e77",
+      "zinc",
+      "#3182bd",
+      [
+       "aluminium",
+       "alumina",
+       "bauxite"
+      ],
+      "#e7298a",
+      "tin",
+      "#7570b3",
+      "silver",
+      "#969696",
+      "lead",
+      "#66a61e",
+      "#a6761d"
+     ],
+     "#bdbdbd"
+    ],
+    "circle-radius": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     1,
+     2.2,
+     5,
+     3.5,
+     10,
+     6
+    ],
+    "circle-opacity": 0.85,
+    "circle-stroke-color": "rgba(255,255,255,0.7)",
+    "circle-stroke-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     2,
+     0.2,
+     8,
+     0.8
+    ]
+   }
+  }
+ ]
+}

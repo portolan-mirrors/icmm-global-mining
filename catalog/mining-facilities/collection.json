@@ -1,0 +1,327 @@
+{
+ "type": "Collection",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+  "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+ ],
+ "id": "mining-facilities",
+ "title": "Mining and metals facilities (ICMM Global Mining Dataset v2)",
+ "description": "The public release of the [ICMM Global Mining Dataset](https://www.icmm.com/global-datasets/mining-metals-facilities) version 2 (November 2026): 7,270 large-scale, formal mines, smelters, refineries, processing plants and steel plants in 129 countries and regions, one point per facility with its name, merged names, asset type, primary, secondary and other commodities, region and ICMM's confidence factor. Published by the [International Council on Mining and Metals](https://www.icmm.com/) under CC BY 4.0, converted from its XLSX to GeoParquet with every column and value kept. Read the [agent guide](AGENTS.md) before you count or join.",
+ "license": "CC-BY-4.0",
+ "keywords": [
+  "mining",
+  "mines",
+  "smelters",
+  "refineries",
+  "metals",
+  "minerals",
+  "commodities",
+  "extractive industries",
+  "ICMM",
+  "global"
+ ],
+ "providers": [
+  {
+   "name": "International Council on Mining and Metals (ICMM)",
+   "description": "Compiled, validated and published the Global Mining Dataset, with data from WAPHA, Global Energy Monitor, the open database on global coal and metal mine production, Skarn Associates and member and association contributions.",
+   "roles": [
+    "producer",
+    "licensor"
+   ],
+   "url": "https://www.icmm.com/"
+  },
+  {
+   "name": "Portolan Mirrors",
+   "description": "Converts the XLSX to GeoParquet and PMTiles with every column and value kept, writes the documentation and styles, and hosts the mirror on Source Cooperative.",
+   "roles": [
+    "processor",
+    "host"
+   ],
+   "url": "https://github.com/portolan-mirrors/icmm-global-mining",
+   "email": "nissim@radiant.earth"
+  }
+ ],
+ "attribution": "Source: ICMM Global Mining Dataset Version 2 (November 2026), © ICMM 2026, licensed under CC BY 4.0. Modified by Portolan Mirrors: converted from the XLSX sheet \"Dataset Version 2\" to GeoParquet and PMTiles, with a point geometry and its bbox added from Latitude and Longitude. Every published column and value is kept.",
+ "sci:citation": "Source: ICMM Global Mining Dataset Version 2 (November 2026), © ICMM 2026, licensed under CC BY 4.0.",
+ "extent": {
+  "spatial": {
+   "bbox": [
+    [
+     -162.873342,
+     -51.538362,
+     178.766098,
+     78.15712
+    ]
+   ]
+  },
+  "temporal": {
+   "interval": [
+    [
+     "2026-11-12T00:00:00Z",
+     "2026-11-12T00:00:00Z"
+    ]
+   ]
+  }
+ },
+ "updated": "2026-12-25T14:13:04Z",
+ "icmm:source_last_modified": "Wed, 09 Dec 2026 14:38:24 GMT",
+ "icmm:source_md5": "f5d5c71c58648bf6ede3acb7443051d7",
+ "processing_notes": "Downloaded from https://www.icmm.com/website/data/2026/global-mining-dataset-2.xlsx (Last-Modified Wed, 09 Dec 2026 14:38:24 GMT, MD5 f5d5c71c58648bf6ede3acb7443051d7). `tools/build_data.py` reads the \"Dataset Version 2\" sheet with openpyxl, checks the header, the licence statement in the About sheet and the counts per country/region and per primary commodity against the workbook's own Supplemental Sheet, copies every cell unchanged (Latitude and Longitude as doubles), adds a WKB point geometry and a bbox covering column, and writes GeoParquet 1.1 in Hilbert order. PMTiles from tippecanoe, zoom 0 to 10, every point at every zoom. The XLSX is copied unchanged beside them. The weekly sync watches the dataset page's file links and the XLSX's ETag, Last-Modified and size. Last data change: 2026-12-25T14:13:04Z.",
+ "assets": {
+  "data": {
+   "href": "./mining-facilities.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Mining and metals facilities, GeoParquet (points, every column)",
+   "description": "Every row of the \"Dataset Version 2\" sheet with its twelve columns under their published names, plus `geometry` and `bbox`. Hilbert-ordered. See `table:columns`.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 714617,
+   "file:checksum": "1220a860ada08ca3b9814938876ea0a8e34226ae9371f29acc3ca1a455499aafa9b6",
+   "table:primary_geometry": "geometry",
+   "table:row_count": 7270
+  },
+  "pmtiles": {
+   "href": "./mining-facilities.pmtiles",
+   "type": "application/vnd.pmtiles",
+   "title": "Mining and metals facilities, PMTiles (layer: mining-facilities)",
+   "description": "Vector tiles, zoom 0 to 10, every facility at every zoom, for the styles below. Carries every column except Latitude and Longitude, which are the point.",
+   "roles": [
+    "visual"
+   ],
+   "file:size": 6354072,
+   "file:checksum": "1220791bf502b35801776223e9b004c86a480f1f2fb60512e596d178595344881e01",
+   "pmtiles:layers": [
+    "mining-facilities"
+   ]
+  },
+  "source": {
+   "href": "./global-mining-dataset-2.xlsx",
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "title": "ICMM's v2 workbook, unchanged (XLSX)",
+   "description": "A byte-for-byte copy of the file ICMM publishes at https://www.icmm.com/website/data/2026/global-mining-dataset-2.xlsx, served here so a browser can read it (ICMM's server sends no CORS header). Sheets: About (licence, column and confidence definitions, sources), Dataset Version 2 (the facilities) and Supplemental Sheet (counts by country/region and commodity, public against complete, v1.5 against v2).",
+   "roles": [
+    "source"
+   ],
+   "file:size": 767755,
+   "file:checksum": "1220297d729142f046c654b93d51896921884998699ad1e8b5b5b1c74d011fc22384"
+  },
+  "style-primary-commodity": {
+   "href": "./styles/primary-commodity.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Primary commodity",
+   "description": "Facilities coloured by primary commodity: the ten most common, and one colour for every other commodity. Classes: coal #252525, gold #e6ab02, copper #d95f02, iron #a50f15, nickel #1b9e77, zinc #3182bd, aluminium, alumina, bauxite #e7298a, tin #7570b3, silver #969696, lead #66a61e, other commodities #a6761d.",
+   "roles": [
+    "style",
+    "default"
+   ],
+   "file:size": 2229,
+   "file:checksum": "12200e451437672a8b589acdf938111ab6cbe5afecf617c3891837919af577c33bb0"
+  },
+  "style-asset-type": {
+   "href": "./styles/asset-type.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Asset type",
+   "description": "Facilities coloured as mines, processing facilities (smelters, refineries, plants, steel plants) or mines with co-located processing. Classes: Mine #8c510a, Processing facility #2166ac, Mine with co-located processing #b2182b.",
+   "roles": [
+    "style"
+   ],
+   "file:size": 2013,
+   "file:checksum": "1220ab89e457145511b1936187cdac26c96eebcfbb41101bc798d732d8e0420d1cf2"
+  },
+  "style-confidence": {
+   "href": "./styles/confidence.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Confidence factor",
+   "description": "Facilities coloured by ICMM's confidence factor. Classes: High #1a9850, Moderate #fdae61, Very Low #d73027.",
+   "roles": [
+    "style"
+   ],
+   "file:size": 1421,
+   "file:checksum": "1220f69f62b1a3c7dcc15695e31703dbec6ddea1790adbba28ab99e0b2b998ab7c65"
+  },
+  "thumbnail": {
+   "href": "./thumbnail.png",
+   "type": "image/png",
+   "title": "Facilities by primary commodity",
+   "description": "Render of the default style at the collection's extent over the Esri World Light Gray Canvas basemap (Esri, HERE, Garmin, OpenStreetMap contributors).",
+   "roles": [
+    "thumbnail"
+   ],
+   "file:size": 247064,
+   "file:checksum": "12205b1668c816d0d665b906e81d4e70b50dbeaeb411039472d47a6020d96ae17d96"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ICMM Global Mining Dataset"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ICMM Global Mining Dataset"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/collection.json",
+   "type": "application/json",
+   "title": "Mining and metals facilities (ICMM Global Mining Dataset v2)"
+  },
+  {
+   "rel": "describedby",
+   "href": "./README.md",
+   "type": "text/markdown",
+   "title": "Collection README"
+  },
+  {
+   "rel": "agents",
+   "href": "./AGENTS.md",
+   "type": "text/markdown",
+   "title": "Collection agent guide"
+  },
+  {
+   "rel": "via",
+   "href": "https://www.icmm.com/global-datasets/mining-metals-facilities",
+   "type": "text/html",
+   "title": "ICMM dataset page (original source)"
+  },
+  {
+   "rel": "license",
+   "href": "https://creativecommons.org/licenses/by/4.0/",
+   "type": "text/html",
+   "title": "Creative Commons Attribution 4.0"
+  },
+  {
+   "rel": "related",
+   "href": "https://www.icmm.com/website/data/2026/research_global-mining-dataset-2.pdf",
+   "type": "application/pdf",
+   "title": "Global Mining Dataset v2 report: methods, confidence, licence and citation"
+  },
+  {
+   "rel": "related",
+   "href": "https://map.icmm.com/",
+   "type": "text/html",
+   "title": "ICMM Global Mining Dataset Explorer"
+  },
+  {
+   "rel": "related",
+   "href": "https://data.source.coop/portolan-mirrors/global-mining-polygons/catalog.json",
+   "type": "application/json",
+   "title": "Global mining polygons (Maus et al. v2): mining land-use footprints, a complementary Portolan catalog"
+  },
+  {
+   "rel": "pmtiles",
+   "href": "./mining-facilities.pmtiles",
+   "type": "application/vnd.pmtiles",
+   "title": "Mining and metals facilities, PMTiles (layer: mining-facilities)",
+   "pmtiles:layers": [
+    "mining-facilities"
+   ]
+  },
+  {
+   "rel": "alternate",
+   "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/collection.json",
+   "type": "text/html",
+   "title": "Mining and metals facilities (ICMM Global Mining Dataset v2) in the Portolan data browser"
+  },
+  {
+   "rel": "vcs",
+   "href": "https://github.com/portolan-mirrors/icmm-global-mining",
+   "type": "text/html",
+   "title": "Source repository"
+  },
+  {
+   "rel": "issues",
+   "href": "https://github.com/portolan-mirrors/icmm-global-mining/issues",
+   "type": "text/html",
+   "title": "Issue tracker"
+  },
+  {
+   "rel": "about",
+   "href": "https://source.coop/portolan-mirrors/icmm-global-mining",
+   "type": "text/html",
+   "title": "Hosting page on Source Cooperative"
+  }
+ ],
+ "table:columns": [
+  {
+   "name": "ICMMID",
+   "type": "string",
+   "description": "\"A unique identifier for each site in the Dataset\" (About sheet, where it is spelled ICMM ID). Unique in this file."
+  },
+  {
+   "name": "Confidence Factor",
+   "type": "string",
+   "description": "\"A confidence rating assigned based on source verification\": High, Moderate or Very Low. The public file has no Low rows, because Low means a single S&P source and every S&P record is withheld."
+  },
+  {
+   "name": "Mine Name",
+   "type": "string",
+   "description": "\"The site name. Where possible, the mine name was sourced from high to very high confidence references.\" Not unique."
+  },
+  {
+   "name": "Group Names",
+   "type": "string",
+   "description": "Semicolon-separated names of every site that was merged into this one: \"Sites within a 2.5 km radius were clustered, and sites with high similarity or identical names within a 15 km radius of each other were also clustered.\" Null for a site that was not merged."
+  },
+  {
+   "name": "Latitude",
+   "type": "float64",
+   "description": "Latitude in decimal degrees, WGS 84, as published. \"For clustered sites, the latitude and longitude are representative central coordinates ... derived from averaging the geocoordinates of all sites in the cluster.\""
+  },
+  {
+   "name": "Longitude",
+   "type": "float64",
+   "description": "Longitude in decimal degrees, WGS 84, as published."
+  },
+  {
+   "name": "Asset Type",
+   "type": "string",
+   "description": "\"Classification of the site as a mine, smelter, refinery, plant, steel plant, or combination\": one or more of Mine, Smelter, Refinery, Plant and Steel Plant, separated by \"; \". A combination is a co-located operation."
+  },
+  {
+   "name": "Country/region",
+   "type": "string",
+   "description": "Country or region name as published (for example \"United States of America\", \"Taiwan, Province of China\")."
+  },
+  {
+   "name": "Region",
+   "type": "string",
+   "description": "One of ICMM's seven analysis regions (report Table A3): Africa and the Middle East, Asia, Central Eurasia, Europe, North America, Oceania, South and Central America."
+  },
+  {
+   "name": "Primary Commodity",
+   "type": "string",
+   "description": "\"The principal commodity extracted at the site, as reported in source documents\", in lower case, with ICMM's groupings (coal, PGE/PGM, heavy mineral sands, REE). Never null."
+  },
+  {
+   "name": "Secondary Commodity",
+   "type": "string",
+   "description": "\"The second-most significant commodity produced at the site, where applicable.\" Null for most rows."
+  },
+  {
+   "name": "Other Commodities",
+   "type": "string",
+   "description": "\"Additional commodities mined or processed at the site; listed without ranking if sourced from multiple references.\" Separated by \";\" or \"; \". Null for most rows and an empty string for some, as published."
+  },
+  {
+   "name": "geometry",
+   "type": "binary",
+   "description": "Point at `Longitude`, `Latitude`, WKB, OGC:CRS84 (longitude, latitude in degrees). Added by this mirror."
+  },
+  {
+   "name": "bbox",
+   "type": "struct",
+   "description": "Bounding box of the point (GeoParquet 1.1 covering), for bbox-filtered reads. Added by this mirror."
+  }
+ ],
+ "table:row_count": 7270
+}
