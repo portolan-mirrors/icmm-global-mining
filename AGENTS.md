@@ -89,11 +89,19 @@ One step at a time: `tools/build_data.py --work ../icmm-global-mining-work --fet
   is replaced:
 
   ```bash
-  [ -d ../icmm-global-mining-work/stage-archive ] && \
-    python tools/upload_data.py --confirm --force --data-dir ../icmm-global-mining-work/stage-archive
-  python tools/upload_data.py --confirm --force --data-dir ../icmm-global-mining-work/stage-data
-  python tools/publish.py --confirm
+  (
+    set -e
+    w=../icmm-global-mining-work
+    if [ -d "$w/stage-archive" ]; then
+      python tools/upload_data.py --confirm --force --data-dir "$w/stage-archive"
+    fi
+    python tools/upload_data.py --confirm --force --data-dir "$w/stage-data"
+    python tools/publish.py --confirm
+  )
   ```
+
+  A failed upload stops the block, so nothing is replaced before its archive
+  is in the bucket.
 
   Then check that every `version-*` href in `collection.json` resolves.
 - `tools/publish.py` is the only metadata uploader. Do not use `portolan push` here.

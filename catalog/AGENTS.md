@@ -62,6 +62,7 @@ it only spatially.
   <!-- SELECT "ICMMID" FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet') WHERE "Confidence Factor" NOT IN ('High', 'Moderate', 'Very Low') -->
 - A commodity can be in three columns. Counting only `Primary Commodity` misses sites where it is secondary or listed in `Other Commodities`; the [collection guide](mining-facilities/AGENTS.md) has a query that searches all three.
 - Values are kept as published, so an empty `Other Commodities` can be an empty string as well as null (the [collection README](mining-facilities/README.md#known-limitations) gives the count); test it with `coalesce("Other Commodities", '') <> ''`.
+  <!-- SELECT 'no empty strings' WHERE NOT EXISTS (SELECT 1 FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet') WHERE "Other Commodities" = '') -->
 
 ## Structure
 

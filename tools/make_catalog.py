@@ -429,7 +429,7 @@ Each style is one circle layer over the PMTiles; its classes and colours are lis
 
 - This is the public subset. ICMM: "The public Global Mining Dataset excludes 4,402 facilities that exist in the complete Global Mining Dataset but are unable to be shared publicly due to S&P's licensing restrictions." Compare the complete and publicly available columns of the Supplemental Sheet, by country/region and by commodity, before reading a gap as an absence.
 - ICMM: "The Dataset remains likely to be an underestimate of the total number of such facilities globally" (report, page 2).
-- Coordinates of merged sites are averages: "For clustered sites, the latitude and longitude are representative central coordinates" (About sheet). They mark a site, not an outline. `Group Names` is null in {n(p['nulls']['Group Names'])} rows and holds a single name in {n(p['group_single_name'])}; the longest merges {n(p['longest_group'][3])} names (`{p['longest_group'][0]}`, "{p['longest_group'][1]}", {p['longest_group'][2]}). For mine footprints see the [global mining polygons]({POLYGONS}) catalog.
+- Coordinates of merged sites are averages: "For clustered sites, the latitude and longitude are representative central coordinates" (About sheet). They mark a site, not an outline. ICMM publishes no positional accuracy for them; the confidence factor rates the sources of a record, not its coordinates. `Group Names` is null in {n(p['nulls']['Group Names'])} rows and holds a single name in {n(p['group_single_name'])}; the longest merges {n(p['longest_group'][3])} names (`{p['longest_group'][0]}`, "{p['longest_group'][1]}", {p['longest_group'][2]}). For mine footprints see the [global mining polygons]({POLYGONS}) catalog.
 - Text is as published: {untrimmed} values carry surrounding spaces, and `Other Commodities` is an empty string, not null, in {n(p['empty_strings'].get('Other Commodities', 0))} rows. `Mine Name` repeats ({n(p['repeated_names'])} rows share a name with another row); use `ICMMID` as the key.
 
 ## Uses
@@ -441,7 +441,7 @@ What it does not support, by ICMM's own statements:
 - Production or capacity estimates: the dataset "does not include data on capacity or production volume", so a count of sites is not a measure of output.
 - Artisanal and small-scale mining: it is "largely absent because it is not well captured by the source datasets used", which ICMM says leaves the dataset incomplete "particularly for commodities such as gold and cobalt" (report, page 8).
 - Totals by country, region or commodity from this file alone: the 4,402 withheld facilities are not spread evenly (the Supplemental Sheet shows, for example, gold {n(dict(p['commodities_complete'])['gold'])} complete against {n(dict(p['primary_commodity'])['gold'])} public).
-- Exploration projects, quarries and closed sites, which ICMM excludes on purpose.
+- Exploration, quarries and old workings: ICMM excludes "quarries, exploration sites that have not moved beyond the exploration and feasibility phases, and historical and closed sites with no remaining visible footprint" (About sheet). A closed site whose footprint is still visible may remain.
 
 ## License and citation
 

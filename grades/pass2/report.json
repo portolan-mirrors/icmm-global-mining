@@ -1,0 +1,153 @@
+{
+ "schema": "catalog-grader-report/1",
+ "catalog": "/home/ubuntu/icmm-global-mining/catalog",
+ "repo": "/home/ubuntu/icmm-global-mining",
+ "grade": "A",
+ "complete": true,
+ "incomplete_reasons": [],
+ "ceiling": {
+  "grade": "none",
+  "reason": "rashid ran: 0 errors, 0 warnings, 1 info (PTL-PRO-002)."
+ },
+ "invented_claims": 0,
+ "areas": {
+  "machine-contract": {
+   "grade": "A",
+   "summary": "rashid 0 errors/0 warnings; every table:columns entry described; confidence, asset type and commodity groupings explained with ICMM's definitions."
+  },
+  "honesty": {
+   "grade": "B",
+   "summary": "Pass-1 unsupported statements replaced by quotes; 7 claim checks hold; counts generated from build_report.json; one unchecked 'hundreds of names' (F2)."
+  },
+  "documentation": {
+   "grade": "A",
+   "summary": "README: data, creator, count, vintage, schema, quickstart with result, limitations, uses and non-uses; AGENTS: keys, CRS and its implication, quirks, recipes, related catalog, provenance."
+  },
+  "access": {
+   "grade": "A",
+   "summary": "6/6 SQL blocks run against published URLs, including a three-column commodity search and a great-circle distance recipe."
+  },
+  "visuals": {
+   "grade": "A",
+   "summary": "3:2 thumbnail legible; three data-driven styles with one default; legend labels all in data; PMTiles asset with role visual; centre zoom 1."
+  },
+  "organization": {
+   "grade": "A",
+   "summary": "One dataset in one collection; short lowercase ids; descriptive titles."
+  },
+  "maintenance": {
+   "grade": "B",
+   "summary": "updated current, via names ICMM's dataset page, contact email, navigation links, generated docs; one repo link 404 until main is pushed (F1)."
+  },
+  "concision": {
+   "grade": "A",
+   "summary": "Long tables are real dictionaries of the data; AGENTS defers counts to the generated README."
+  }
+ },
+ "a_requirements": {
+  "met": true,
+  "requirements": {
+   "git": {
+    "met": true,
+    "evidence": "/repo/vcs_link_matches_remote true; tools/ build every generated file."
+   },
+   "ci": {
+    "met": true,
+    "evidence": "/repo/ci_validates_on_pull_request and /repo/ci_checks_docs_on_schedule true (ci.yml, docs-check.yml)."
+   },
+   "logo": {
+    "met": true,
+    "evidence": "icon.png viewed: dark pickaxe on a gold map pin, legible at 64 px."
+   },
+   "registry": {
+    "met": true,
+    "evidence": "Waived: registry submission review."
+   }
+  }
+ },
+ "a_plus": {
+  "awarded": false,
+  "requirements": {
+   "rashid-clean": {
+    "met": true,
+    "evidence": "0 errors, 0 warnings (1 info)."
+   },
+   "candid": {
+    "met": false,
+    "evidence": "Uses, non-uses, biases and definitions are cited; the absence of any positional accuracy figure is not stated (F3)."
+   },
+   "narrative": {
+    "met": true,
+    "evidence": "README describes what ICMM counts and excludes, the withheld S&P records and the validation history."
+   },
+   "experience": {
+    "met": true,
+    "evidence": "Thumbnail passes the visual gate; three styles show commodity, asset type and confidence; advanced recipes run."
+   }
+  }
+ },
+ "computation": [
+  "ceiling: none (rashid clean)",
+  "areas: lowest B (honesty, maintenance)",
+  "combine: B; 6 of the other 7 areas are A, raise one step to A",
+  "honesty cap: 0 invented claims -> A",
+  "grade limit: none -> A",
+  "A requirements: all met -> A",
+  "A+: candid not met -> A"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "area": "maintenance",
+   "severity": "minor",
+   "kind": "broken",
+   "where": {
+    "node": ".",
+    "file": "docs/README.md.saved",
+    "line": null
+   },
+   "quote": "https://github.com/portolan-mirrors/icmm-global-mining/blob/main/.github/workflows/sync.yml",
+   "fact": "/links/broken/0",
+   "evidence": "404 only because main had not been pushed when this pass ran; the file exists in the checkout (.github/workflows/sync.yml).",
+   "fix": "Push main, then confirm the link resolves."
+  },
+  {
+   "id": "F2",
+   "area": "honesty",
+   "severity": "minor",
+   "kind": "drift-prone",
+   "where": {
+    "node": "mining-facilities",
+    "file": "docs/mining-facilities/AGENTS.md.saved",
+    "line": null
+   },
+   "quote": "`Group Names` can be very long (hundreds of names for one site)",
+   "fact": null,
+   "evidence": "True today (the generated README gives 759 for ICMM06456) but has no claim check beside it.",
+   "fix": "Add a claim check, or point only at the generated README figure."
+  },
+  {
+   "id": "F3",
+   "area": "documentation",
+   "severity": "minor",
+   "kind": "missing",
+   "where": {
+    "node": "mining-facilities",
+    "file": "docs/mining-facilities/README.md.saved",
+    "line": null
+   },
+   "quote": null,
+   "fact": null,
+   "evidence": "ICMM publishes no positional accuracy for the coordinates; the docs explain the confidence factor and averaged cluster points but do not say outright that no accuracy figure exists.",
+   "fix": "State that ICMM gives no positional accuracy, and that the confidence factor rates sources, not coordinates."
+  }
+ ],
+ "checked": {
+  "collections_read": [
+   ".",
+   "mining-facilities"
+  ],
+  "claims_checked": 40,
+  "unverified": []
+ }
+}
