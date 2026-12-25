@@ -95,7 +95,10 @@ One step at a time: `tools/build_data.py --work ../icmm-global-mining-work --fet
     if [ -d "$w/stage-archive" ]; then
       python tools/upload_data.py --confirm --force --data-dir "$w/stage-archive"
     fi
-    python tools/upload_data.py --confirm --force --data-dir "$w/stage-data"
+    # Absent after a metadata-only sync (changed=metadata).
+    if [ -d "$w/stage-data" ]; then
+      python tools/upload_data.py --confirm --force --data-dir "$w/stage-data"
+    fi
     python tools/publish.py --confirm
   )
   ```
