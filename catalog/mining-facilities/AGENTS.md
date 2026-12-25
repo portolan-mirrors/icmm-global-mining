@@ -9,8 +9,10 @@ or measured from the data, with a query beside it that returns contradicting row
 ## The file
 
 `https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet`:
-GeoParquet 1.1, one row per facility, point `geometry` in OGC:CRS84 with a
-`bbox` covering column. The twelve columns of ICMM's "Dataset Version 2" sheet
+GeoParquet 1.1, one row per facility, point `geometry` in OGC:CRS84
+(longitude, latitude in degrees) with a `bbox` covering column. Measure
+distances with `ST_Distance_Sphere`, which returns metres, as the recipe below
+does; `ST_Distance` on these points returns degrees. The twelve columns of ICMM's "Dataset Version 2" sheet
 keep their names and values: `ICMMID`, `Confidence Factor`, `Mine Name`,
 `Group Names`, `Latitude`, `Longitude`, `Asset Type`, `Country/region`,
 `Region`, `Primary Commodity`, `Secondary Commodity`, `Other Commodities`.
@@ -72,12 +74,8 @@ ORDER BY km;
   <!-- SELECT 'not both separators' WHERE NOT EXISTS (SELECT 1 FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet') WHERE "Other Commodities" LIKE '%; %') OR NOT EXISTS (SELECT 1 FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet') WHERE regexp_matches("Other Commodities", ';[^ ]')) -->
 - `Primary Commodity` is lower case except ICMM's group names `PGE/PGM` and `REE`, and says `iron`, never `iron ore`; `Secondary Commodity` has both `iron` and `iron ore`. Normalize before comparing the columns.
   <!-- SELECT "Primary Commodity" FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet') WHERE ("Primary Commodity" <> lower("Primary Commodity") AND "Primary Commodity" NOT IN ('PGE/PGM', 'REE')) OR "Primary Commodity" = 'iron ore' UNION ALL SELECT 'secondary lacks iron or iron ore' WHERE (SELECT count(DISTINCT "Secondary Commodity") FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet') WHERE "Secondary Commodity" IN ('iron', 'iron ore')) <> 2 -->
-- A few text values keep surrounding spaces as published (`Mine Name` and `Secondary Commodity`, three each); trim before grouping.
-  <!-- SELECT 'not three each' WHERE (SELECT count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet') WHERE "Mine Name" <> trim("Mine Name")) <> 3 OR (SELECT count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet') WHERE "Secondary Commodity" <> trim("Secondary Commodity")) <> 3 -->
-- `Group Names` can be very long: one Australian gold site (`ICMM06456`, "Ballarat (East) Gold Project") merges 759 names. A merged site's point is an average: "For clustered sites, the latitude and longitude are representative central coordinates" (About sheet), so it may not sit on any one pit.
-  <!-- SELECT "ICMMID", len(string_split("Group Names", ';')) FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet') WHERE len(string_split("Group Names", ';')) > 759 OR ("ICMMID" = 'ICMM06456' AND len(string_split("Group Names", ';')) <> 759) -->
-- `Group Names` is null in 3,024 rows and holds a single name, with no `;`, in 308; do not read a non-null value as proof that sites were merged.
-  <!-- SELECT 'counts moved' WHERE (SELECT count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet') WHERE "Group Names" IS NULL) <> 3024 OR (SELECT count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet') WHERE "Group Names" NOT LIKE '%;%') <> 308 -->
+- Some text values keep surrounding spaces as published, in `Mine Name` and `Secondary Commodity`; trim before grouping. The [README](README.md#known-limitations) gives the current counts.
+- `Group Names` can be very long (hundreds of names for one site), can be null, and can hold a single name with no `;`; do not read a non-null value as proof that sites were merged. The README names the longest. A merged site's point is an average: "For clustered sites, the latitude and longitude are representative central coordinates" (About sheet), so it may not sit on any one pit.
 - The dataset "does not include data on capacity or production volume" (dataset page): a count of sites is not a measure of output.
 
 ## How it was built

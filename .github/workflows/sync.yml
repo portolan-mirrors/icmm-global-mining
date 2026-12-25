@@ -292,6 +292,6 @@ jobs:
           title="Sync failed"
           n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number,title \
                 --jq "[.[] | select(.title == \"$title\")][0].number // empty")
-          body="The sync run failed: $RUN. A stop for review means ICMM linked a new dataset file; a build guard failure means the XLSX changed shape (sheets, header, licence text, a code value, or counts that disagree with its Supplemental Sheet): review it and update tools/icmm.py. See tools/sync.py."
+          body="The sync run failed: $RUN. A stop for review means ICMM linked a new dataset file; a build guard failure means the XLSX changed shape (sheets, header, licence text, a code value, or counts that disagree with its Supplemental Sheet): review it and update tools/icmm.py. A failed claim check in the gate means a hand-written statement in catalog/**/AGENTS.md no longer holds for the new data: correct the statement. See tools/sync.py."
           if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body"
           else gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"; fi

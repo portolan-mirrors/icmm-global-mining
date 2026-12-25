@@ -116,15 +116,19 @@ def supplement(wb) -> dict:
     c_pub = hdr.index("v2 Country/Region-level Facility Count (publicly available)")
     m_name = hdr.index("Commodity")
     m_pub = hdr.index("v2 Commodity-level Facility Count (publicly available)")
-    countries, commodities = {}, {}
+    m_all = hdr.index("v2 Commodity-level Facility Count (complete)")
+    countries, commodities, complete = {}, {}, {}
     for r in rows[head + 1:]:
         if r[c_name] is not None and r[c_pub] is not None:
             countries[r[c_name]] = r[c_pub]
         if r[m_name] is not None and r[m_pub] is not None:
             commodities[r[m_name]] = r[m_pub]
+            complete[r[m_name]] = r[m_all]
     total = countries.pop("Total", None)
     commodities.pop("Total", None)
-    return {"total": total, "countries": countries, "commodities": commodities}
+    complete.pop("Total", None)
+    return {"total": total, "countries": countries, "commodities": commodities,
+            "commodities_complete": complete}
 
 
 def read_workbook(xlsx: Path) -> tuple[list[dict], dict]:
@@ -213,6 +217,10 @@ def profiles(recs: list[dict]) -> dict:
         "untrimmed": {k: v for k, v in untrimmed.items() if v},
         "empty_strings": {k: v for k, v in empty.items() if v},
         "grouped": sum(1 for r in recs if r["Group Names"]),
+        "group_single_name": sum(1 for r in recs if r["Group Names"] and ";" not in r["Group Names"]),
+        "longest_group": max(([r["ICMMID"], r["Mine Name"], r["Country/region"],
+                               len(r["Group Names"].split(";"))]
+                              for r in recs if r["Group Names"]), key=lambda x: (x[3], x[0])),
         "repeated_names": sum(v for v in Counter(r["Mine Name"] for r in recs).values() if v > 1),
     }
 
@@ -267,6 +275,8 @@ def build(xlsx: Path, out_dir: Path, tiles: bool = True) -> dict:
     recs, sup = read_workbook(xlsx)
     check_supplement(recs, sup)
     prof = profiles(recs)
+    prof["commodities_complete"] = sorted(sup["commodities_complete"].items(),
+                                          key=lambda kv: (-kv[1], kv[0]))
     check_styles(prof)
     con = connect()
     coll = out_dir / icmm.CID

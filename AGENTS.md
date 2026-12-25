@@ -83,9 +83,19 @@ One step at a time: `tools/build_data.py --work ../icmm-global-mining-work --fet
   with the portolan-mirrors org OIDC role.
 - Data: the weekly `.github/workflows/sync.yml` uploads the archive, then the
   rebuilt GeoParquet, PMTiles and XLSX, then the metadata, only when ICMM's
-  file changes. From a maintainer's machine: `tools/upload_data.py --confirm`
-  then `tools/publish.py --confirm` (Source Cooperative login, AWS profile
-  `source-coop-proxy`).
+  file changes. From a maintainer's machine (Source Cooperative login, AWS
+  profile `source-coop-proxy`), after `tools/sync.py` acted, upload in the
+  same order as the workflow, so the previous version is archived before it
+  is replaced:
+
+  ```bash
+  [ -d ../icmm-global-mining-work/stage-archive ] && \
+    python tools/upload_data.py --confirm --force --data-dir ../icmm-global-mining-work/stage-archive
+  python tools/upload_data.py --confirm --force --data-dir ../icmm-global-mining-work/stage-data
+  python tools/publish.py --confirm
+  ```
+
+  Then check that every `version-*` href in `collection.json` resolves.
 - `tools/publish.py` is the only metadata uploader. Do not use `portolan push` here.
 - `sync.yml` and `publish.yml` share the `publish` concurrency group.
 

@@ -125,11 +125,13 @@ def download(url: str, dest: Path) -> str | None:
     return build_data.file_multihash(dest)
 
 
-def archive_current(label: str, stage: Path, rebuilt: Path) -> list[Path]:
+def archive_current(label: str, stage: Path) -> list[Path]:
     """Stage the GeoParquet and XLSX the bucket serves as versions/<label>.*,
-    each checked against collection.json. If the bucket already serves the
-    rebuilt rows, an earlier run uploaded its data and failed before its
-    metadata; the archive it uploaded is checked instead."""
+    each checked against the file:checksum in collection.json. When the live
+    file no longer matches, an earlier run may have uploaded its archive and
+    new data and then failed before its metadata: if versions/<label>.* in the
+    bucket matches collection.json, that archive is used. Otherwise something
+    else wrote to the bucket, and the sync stops."""
     coll = json.loads((CATALOG / icmm.CID / "collection.json").read_text())
     out = []
     for key, name, suffix in (("data", f"{icmm.CID}.parquet", ".parquet"),
@@ -140,8 +142,8 @@ def archive_current(label: str, stage: Path, rebuilt: Path) -> list[Path]:
         if got != want:
             got = download(f"{icmm.PUBLIC}/{icmm.CID}/versions/{label}{suffix}", dest)
             if got == want:
-                print(f"the bucket already serves the new {name}; using the archive an "
-                      "earlier run uploaded")
+                print(f"the live {name} differs from collection.json, but "
+                      f"versions/{label}{suffix} matches it; using that archive")
         if got != want:
             raise SystemExit(f"the published {name} does not match collection.json ({got} != "
                              f"{want}). Something else wrote to the bucket; stop.")
@@ -216,8 +218,7 @@ def run(work: Path, old: dict, page: dict, xlsx: dict, what: dict, stamp: str) -
     archive_args = []
     if new_rows and old.get("synced"):
         label = version_label(old["synced"])
-        rebuilt = work / "publish" / icmm.CID / f"{icmm.CID}.parquet"
-        for path in archive_current(label, stage, rebuilt):
+        for path in archive_current(label, stage):
             archive_args += ["--archive", f"{label}:{path}"]
     up = {"page": page, "xlsx": {**xlsx, "md5": md5},
           "synced": stamp if new_files or not old.get("synced") else old["synced"],

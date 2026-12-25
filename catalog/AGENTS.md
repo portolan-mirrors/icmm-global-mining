@@ -27,7 +27,9 @@ ICMM's unchanged workbook is beside it as `mining-facilities/global-mining-datas
 
 DuckDB reads the GeoParquet over HTTPS with no setup. The columns keep ICMM's
 names, spaces and slash included, so quote them. The geometry column is
-`geometry` (points, OGC:CRS84), and `bbox` is its GeoParquet 1.1 covering.
+`geometry` (points, OGC:CRS84: longitude, latitude in degrees), and `bbox` is
+its GeoParquet 1.1 covering. Distances in degrees are meaningless; use
+`ST_Distance_Sphere` (metres) as the collection guide's recipe does.
 
 ```sql
 SELECT "Primary Commodity", count(*) AS facilities
@@ -40,9 +42,9 @@ LIMIT 10;
 ## Join keys
 
 There is one table, so nothing joins inside the catalog. `ICMMID` is the key:
-it is unique and never null. `Mine Name` is not unique (seven rows are named
-"PT Atlas Resources Tbk").
-<!-- SELECT 'ICMMID not unique or null' WHERE (SELECT count(DISTINCT "ICMMID") FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet')) <> (SELECT count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet')) UNION ALL SELECT 'not seven PT Atlas rows' WHERE (SELECT count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet') WHERE "Mine Name" = 'PT Atlas Resources Tbk') <> 7 -->
+it is unique and never null. `Mine Name` is not unique ("PT Atlas Resources
+Tbk", for one, names several rows).
+<!-- SELECT 'ICMMID not unique or null' WHERE (SELECT count(DISTINCT "ICMMID") FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet')) <> (SELECT count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet')) UNION ALL SELECT 'PT Atlas names one row or none' WHERE (SELECT count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet') WHERE "Mine Name" = 'PT Atlas Resources Tbk') < 2 -->
 
 To join other data by country, note that `Country/region` uses names such as
 "United States of America", "Viet Nam" and "Taiwan, Province of China"; there is
@@ -59,8 +61,7 @@ it only spatially.
 - No row has Confidence Factor `Low`: Low means a single S&P source, and those are withheld.
   <!-- SELECT "ICMMID" FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet') WHERE "Confidence Factor" NOT IN ('High', 'Moderate', 'Very Low') -->
 - A commodity can be in three columns. Counting only `Primary Commodity` misses sites where it is secondary or listed in `Other Commodities`; the [collection guide](mining-facilities/AGENTS.md) has a query that searches all three.
-- Values are kept as published, so `Other Commodities` is an empty string rather than null in some rows; test it with `coalesce("Other Commodities", '') <> ''`.
-  <!-- SELECT 'no empty strings' WHERE NOT EXISTS (SELECT 1 FROM read_parquet('https://data.source.coop/portolan-mirrors/icmm-global-mining/mining-facilities/mining-facilities.parquet') WHERE "Other Commodities" = '') -->
+- Values are kept as published, so an empty `Other Commodities` can be an empty string as well as null (the [collection README](mining-facilities/README.md#known-limitations) gives the count); test it with `coalesce("Other Commodities", '') <> ''`.
 
 ## Structure
 

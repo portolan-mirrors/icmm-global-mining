@@ -290,18 +290,25 @@ Other commodities, split on `;` and trimmed: copper (67), silver (46), gold (44)
 | Asset type | `Asset Type` | Mine #8c510a, Processing facility #2166ac, Mine with co-located processing #b2182b |
 | Confidence factor | `Confidence Factor` | High #1a9850, Moderate #fdae61, Very Low #d73027 |
 
-The styles are circle layers over the PMTiles, so the data browser shows no legend; the classes and colours are listed above and in each style's `metadata.legend`.
+Each style is one circle layer over the PMTiles; its classes and colours are listed above and in the style's `metadata.legend`.
 
 ## Known limitations
 
-- This is the public subset: 4,402 facilities sourced only from S&P Capital IQ Pro are withheld, so coverage is uneven by country and commodity. Compare the two columns of the Supplemental Sheet before reading a gap as an absence.
+- This is the public subset. ICMM: "The public Global Mining Dataset excludes 4,402 facilities that exist in the complete Global Mining Dataset but are unable to be shared publicly due to S&P's licensing restrictions." Compare the complete and publicly available columns of the Supplemental Sheet, by country/region and by commodity, before reading a gap as an absence.
 - ICMM: "The Dataset remains likely to be an underestimate of the total number of such facilities globally" (report, page 2).
-- Coordinates of merged sites are averages: "For clustered sites, the latitude and longitude are representative central coordinates" (About sheet). They mark a site, not an outline; for mine footprints see the [global mining polygons](https://data.source.coop/portolan-mirrors/global-mining-polygons/catalog.json) catalog.
+- Coordinates of merged sites are averages: "For clustered sites, the latitude and longitude are representative central coordinates" (About sheet). They mark a site, not an outline. `Group Names` is null in 3,024 rows and holds a single name in 308; the longest merges 759 names (`ICMM06456`, "Ballarat (East) Gold Project", Australia). For mine footprints see the [global mining polygons](https://data.source.coop/portolan-mirrors/global-mining-polygons/catalog.json) catalog.
 - Text is as published: `Mine Name` 3, `Secondary Commodity` 3 values carry surrounding spaces, and `Other Commodities` is an empty string, not null, in 417 rows. `Mine Name` repeats (93 rows share a name with another row); use `ICMMID` as the key.
 
 ## Uses
 
 ICMM writes that "each facility in the Dataset carries a location, allowing it to be joined to any other spatially referenced information, whether hydrological, ecological, demographic or infrastructural", and that it has used earlier versions "to examine physical water risk exposure and intersections with areas of biodiversity importance" (report, page 8).
+
+What it does not support, by ICMM's own statements:
+
+- Production or capacity estimates: the dataset "does not include data on capacity or production volume", so a count of sites is not a measure of output.
+- Artisanal and small-scale mining: it is "largely absent because it is not well captured by the source datasets used", which ICMM says leaves the dataset incomplete "particularly for commodities such as gold and cobalt" (report, page 8).
+- Totals by country, region or commodity from this file alone: the 4,402 withheld facilities are not spread evenly (the Supplemental Sheet shows, for example, gold 1,824 complete against 872 public).
+- Exploration projects, quarries and closed sites, which ICMM excludes on purpose.
 
 ## License and citation
 
@@ -311,7 +318,7 @@ ICMM publishes the dataset under [CC BY 4.0](https://creativecommons.org/license
 
 "If you have modified the data, you must indicate this alongside the credit." This mirror changed the format, as `attribution` in [collection.json](collection.json) states: Modified by Portolan Mirrors: converted from the XLSX sheet "Dataset Version 2" to GeoParquet and PMTiles, with a point geometry and its bbox added from Latitude and Longitude. Every published column and value is kept.
 
-ICMM also writes: "The Global Mining Dataset incorporates data from the source datasets listed in Dataset Sources. Users redistributing or adapting the Dataset should refer to those sources for any terms attaching to the underlying data", and "Use of this Dataset under the licence does not imply that ICMM endorses, has reviewed, or has verified any product, analysis or service derived from it." Version 1 (September 2025) carries no licence and is not mirrored.
+ICMM also writes: "The Global Mining Dataset incorporates data from the source datasets listed in Dataset Sources. Users redistributing or adapting the Dataset should refer to those sources for any terms attaching to the underlying data", and "Use of this Dataset under the licence does not imply that ICMM endorses, has reviewed, or has verified any product, analysis or service derived from it." Version 1 (September 2025) is not mirrored: its About sheet gives a "Recommended Citation" and refers to the disclaimer of the CC BY 4.0 licence but states no licence grant, and the request for this mirror ([portolan-data#209](https://github.com/portolan-sdi/portolan-data/issues/209)) asks for v2 only.
 
 ## Provenance
 

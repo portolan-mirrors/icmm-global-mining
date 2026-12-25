@@ -20,5 +20,6 @@ profile: source-coop-proxy
 publish_dir: catalog
 
 # Built GeoParquet and PMTiles, outside the repository (tools/build_data.py
-# writes them). tools/upload_data.py uploads only .parquet and .pmtiles.
+# writes them, beside a copy of ICMM's XLSX). tools/upload_data.py uploads
+# only the suffixes in its PUBLISHABLE_SUFFIXES allow-list.
 data_dir: ../icmm-global-mining-work/publish

@@ -1,0 +1,198 @@
+{
+ "schema": "catalog-grader-report/1",
+ "catalog": "/home/ubuntu/icmm-global-mining/catalog",
+ "repo": "/home/ubuntu/icmm-global-mining",
+ "grade": "D",
+ "complete": true,
+ "incomplete_reasons": [],
+ "ceiling": {
+  "grade": "none",
+  "reason": "rashid ran: 0 errors, 0 warnings, 1 info (PTL-PRO-002)."
+ },
+ "invented_claims": 3,
+ "areas": {
+  "machine-contract": {
+   "grade": "A",
+   "summary": "rashid 0 errors/0 warnings; every table:columns entry described; confidence, asset type and commodity groupings explained with ICMM's definitions."
+  },
+  "honesty": {
+   "grade": "C",
+   "summary": "11 claim checks hold and counts are generated, but three statements lack a source (S&P 'sourced only', browser legend behaviour, v1 'no licence')."
+  },
+  "documentation": {
+   "grade": "B",
+   "summary": "README covers data, creator, count, vintage, schema, quickstart, limitations; AGENTS lacks the CRS implication and the README lacks inappropriate uses."
+  },
+  "access": {
+   "grade": "A",
+   "summary": "6/6 SQL blocks run against published URLs, including list_transform over three commodity columns and a great-circle distance recipe."
+  },
+  "visuals": {
+   "grade": "A",
+   "summary": "3:2 thumbnail legible over a light basemap; three data-driven styles, one default; no legend label absent from data; PMTiles asset with role visual."
+  },
+  "organization": {
+   "grade": "A",
+   "summary": "One dataset in one collection; short lowercase ids; descriptive titles."
+  },
+  "maintenance": {
+   "grade": "B",
+   "summary": "updated current, via names ICMM's dataset page, contact email, navigation links; one repo link 404 only because main was not yet pushed."
+  },
+  "concision": {
+   "grade": "A",
+   "summary": "Long tables are real dictionaries of the data; AGENTS does not repeat counts or licence from the JSON."
+  }
+ },
+ "a_requirements": {
+  "met": true,
+  "requirements": {
+   "git": {
+    "met": true,
+    "evidence": "/repo/vcs_link_matches_remote true; tools/ build every generated file."
+   },
+   "ci": {
+    "met": true,
+    "evidence": "/repo/ci_validates_on_pull_request and /repo/ci_checks_docs_on_schedule true (ci.yml, docs-check.yml)."
+   },
+   "logo": {
+    "met": true,
+    "evidence": "icon.png viewed: dark pickaxe on a gold map pin, legible at 64 px."
+   },
+   "registry": {
+    "met": true,
+    "evidence": "Waived: registry submission review."
+   }
+  }
+ },
+ "a_plus": {
+  "awarded": false,
+  "requirements": {
+   "rashid-clean": {
+    "met": true,
+    "evidence": "0 errors, 0 warnings (1 info)."
+   },
+   "candid": {
+    "met": false,
+    "evidence": "No inappropriate uses (F6)."
+   },
+   "narrative": {
+    "met": true,
+    "evidence": "README describes what ICMM counts and excludes, the withheld S&P records and the validation history."
+   },
+   "experience": {
+    "met": true,
+    "evidence": "Thumbnail passes the visual gate; three styles show commodity, asset type and confidence; advanced recipes run."
+   }
+  }
+ },
+ "computation": [
+  "ceiling: none (rashid clean)",
+  "areas: lowest C (honesty)",
+  "combine: C; 5 of the other 7 areas are A, raise one step to B",
+  "honesty cap: 3 invented claims, cap at D -> D",
+  "grade limit: none -> D",
+  "A requirements: not applicable (grade D)",
+  "A+: not applicable -> D"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "area": "honesty",
+   "severity": "invented",
+   "kind": "unsupported",
+   "where": {
+    "node": "mining-facilities",
+    "file": "docs/mining-facilities/README.md.saved",
+    "line": 297
+   },
+   "quote": "This is the public subset: 4,402 facilities sourced only from S&P Capital IQ Pro are withheld",
+   "fact": null,
+   "evidence": "ICMM's page and report say the 4,402 are excluded 'due to S&P's licensing restrictions' and that 'all S&P-derived site records were excluded'; neither says the withheld facilities were sourced only from S&P.",
+   "fix": "Quote ICMM's wording instead of characterising the withheld records' sources."
+  },
+  {
+   "id": "F2",
+   "area": "honesty",
+   "severity": "invented",
+   "kind": "unsupported",
+   "where": {
+    "node": "mining-facilities",
+    "file": "docs/mining-facilities/README.md.saved",
+    "line": 293
+   },
+   "quote": "The styles are circle layers over the PMTiles, so the data browser shows no legend",
+   "fact": null,
+   "evidence": "No source or test in the repo establishes how portolan-browser renders legends for circle layers; the style metadata now carries a legend array.",
+   "fix": "Drop the claim about the browser and point to the listed classes and metadata.legend."
+  },
+  {
+   "id": "F3",
+   "area": "honesty",
+   "severity": "invented",
+   "kind": "unsupported",
+   "where": {
+    "node": "mining-facilities",
+    "file": "docs/mining-facilities/README.md.saved",
+    "line": 314
+   },
+   "quote": "Version 1 (September 2025) carries no licence and is not mirrored.",
+   "fact": null,
+   "evidence": "The v1 workbook's About sheet gives a recommended citation and cites the disclaimer section of the CC BY 4.0 licence, without a licence grant; 'no licence' overstates what the file shows and no source is cited.",
+   "fix": "Say what the v1 About sheet does contain (a citation and the CC BY 4.0 disclaimer, no licence grant) and cite it."
+  },
+  {
+   "id": "F4",
+   "area": "documentation",
+   "severity": "minor",
+   "kind": "missing",
+   "where": {
+    "node": ".",
+    "file": "docs/AGENTS.md.saved",
+    "line": null
+   },
+   "quote": null,
+   "fact": null,
+   "evidence": "The AGENTS guides name OGC:CRS84 but do not state its implication: coordinates are degrees, so distance and area need spherical functions.",
+   "fix": "Add one line on degrees and ST_Distance_Sphere to the collection AGENTS.md."
+  },
+  {
+   "id": "F5",
+   "area": "maintenance",
+   "severity": "minor",
+   "kind": "broken",
+   "where": {
+    "node": ".",
+    "file": "docs/README.md.saved",
+    "line": null
+   },
+   "quote": "https://github.com/portolan-mirrors/icmm-global-mining/blob/main/.github/workflows/sync.yml",
+   "fact": "/links/broken/0",
+   "evidence": "404 because the repository had not been pushed when this pass ran; it resolves once main is pushed.",
+   "fix": "Push main before the registry submission and re-check the link."
+  },
+  {
+   "id": "F6",
+   "area": "documentation",
+   "severity": "minor",
+   "kind": "missing",
+   "where": {
+    "node": "mining-facilities",
+    "file": "docs/mining-facilities/README.md.saved",
+    "line": 302
+   },
+   "quote": null,
+   "fact": null,
+   "evidence": "The Uses section gives ICMM's suggested uses but no inappropriate uses (production or capacity estimates, artisanal mining, country comparisons without the withheld records).",
+   "fix": "Add a short list of uses the data does not support, each tied to an ICMM statement."
+  }
+ ],
+ "checked": {
+  "collections_read": [
+   ".",
+   "mining-facilities"
+  ],
+  "claims_checked": 38,
+  "unverified": []
+ }
+}
