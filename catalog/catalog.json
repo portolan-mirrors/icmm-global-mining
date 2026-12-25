@@ -7,7 +7,7 @@
  "id": "icmm-global-mining",
  "title": "ICMM Global Mining Dataset",
  "description": "Mirror of the public ICMM Global Mining Dataset version 2 (November 2026): 7,270 large-scale, formal mines, smelters, refineries and processing plants as one GeoParquet of points with every published column, with PMTiles and map styles by commodity, asset type and confidence. Converted from the XLSX of the International Council on Mining and Metals (CC BY 4.0). Start with the [agent guide](AGENTS.md).",
- "updated": "2026-12-25T14:13:04Z",
+ "updated": "2026-12-25T14:28:42Z",
  "links": [
   {
    "rel": "root",
